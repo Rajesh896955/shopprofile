@@ -140,7 +140,7 @@ export default function AboutPage() {
 
                                 <div className="mt-8 grid grid-cols-2 gap-3">
                                     <div className="rounded-xl bg-white/10 p-4">
-                                        <p className="text-2xl font-bold">24+</p>
+                                        <p className="text-2xl font-bold">100+</p>
                                         <p className="mt-1 text-xs text-slate-400">
                                             Products
                                         </p>

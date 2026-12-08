@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { onAuthStateChanged, User } from "firebase/auth"
+import { onAuthStateChanged, User, signOut } from "firebase/auth"
 import { auth } from "@/lib/firebase"
 
 export function useAuth() {
@@ -17,5 +17,10 @@ export function useAuth() {
         return () => unsubscribe()
     }, [])
 
-    return { user, loading }
+    const logout = async () => {
+        await signOut(auth)
+    }
+
+    return { user, loading, logout }
 }
+

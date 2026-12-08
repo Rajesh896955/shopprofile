@@ -154,7 +154,7 @@ export default function Header() {
                                     {emailInitial}
                                 </div>
 
-                                <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${userMenuOpen ? "rotate-180 text-indigo-600" : ""}`} />
+                                <ChevronDown className={`w-3.5 h-3.5 text-gray-700 transition-transform duration-200 ${userMenuOpen ? "rotate-180 text-indigo-600" : ""}`} />
                             </button>
 
                             {/* User Profile Dropdown */}
@@ -162,9 +162,9 @@ export default function Header() {
                                 <div className="absolute right-0 top-full mt-1.5 w-44 rounded-2xl bg-white border border-slate-200/90 shadow-xl shadow-slate-900/10 p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 origin-top-right">
                                     <div className="space-y-0.5">
                                         <Link
-                                            href="/myProfile"
+                                            href="/store-profile"
                                             onClick={() => setUserMenuOpen(false)}
-                                            className="flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 rounded-xl transition"
+                                            className="flex items-center gap-2.5 px-3 py-2 text-xs font-bold text-gray-700 hover:text-indigo-600 hover:bg-indigo-50/70 rounded-xl transition"
                                         >
                                             <Store className="w-4 h-4 text-indigo-600 shrink-0" />
                                             <span className="whitespace-nowrap">My Shop Profile</span>
@@ -239,7 +239,7 @@ export default function Header() {
                                         </div>
                                     </div>
                                     <Link
-                                        href="/myProfile"
+                                        href="/store-profile"
                                         onClick={closeMobileMenu}
                                         className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-indigo-700"
                                     >

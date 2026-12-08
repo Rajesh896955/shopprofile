@@ -107,9 +107,6 @@ export default function Footer() {
                                 Login
                             </FooterLink>
 
-                            <FooterLink href="/dashboard">
-                                Dashboard
-                            </FooterLink>
                         </ul>
                     </div>
 
