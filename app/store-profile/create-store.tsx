@@ -177,7 +177,7 @@ export const CreateStoreView: React.FC<CreateStoreViewProps> = ({
     const onStoreImagesSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         await handleSaveBusinessInfo(e)
-        setActiveTab("product-details")
+        if (onBack) onBack()
     }
 
     const getStepSubtitle = () => {
@@ -322,21 +322,6 @@ export const CreateStoreView: React.FC<CreateStoreViewProps> = ({
                     )}
                 </button>
 
-                <button
-                    type="button"
-                    onClick={() => setActiveTab("product-details")}
-                    className={`transition-all cursor-pointer ${
-                        activeTab === "product-details"
-                            ? "bg-[#0B1A48] text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 shadow-xs"
-                            : "w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 shrink-0"
-                    }`}
-                    title="Product Details"
-                >
-                    <Boxes className="w-4 h-4 shrink-0" />
-                    {activeTab === "product-details" && (
-                        <span className="truncate">Product Details</span>
-                    )}
-                </button>
             </div>
 
             {/* ── TABLET & DESKTOP 4 HORIZONTAL TABS BAR ── */}
@@ -380,18 +365,6 @@ export const CreateStoreView: React.FC<CreateStoreViewProps> = ({
                     <span>Store Images</span>
                 </button>
 
-                <button
-                    type="button"
-                    onClick={() => setActiveTab("product-details")}
-                    className={`flex-1 px-4 md:px-5 py-3 rounded-xl font-bold text-xs md:text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer ${
-                        activeTab === "product-details"
-                            ? "bg-[#155DF0] text-white shadow-xs"
-                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-                    }`}
-                >
-                    <Package className={`w-4 h-4 shrink-0 ${activeTab === "product-details" ? "text-white" : "text-slate-400"}`} />
-                    <span>Product Details</span>
-                </button>
             </div>
 
             {/* ── TAB 1: BUSINESS INFORMATION ── */}
@@ -441,8 +414,8 @@ export const CreateStoreView: React.FC<CreateStoreViewProps> = ({
                 />
             )}
 
-            {/* ── TAB 3 (STORE IMAGES) & TAB 4 (PRODUCT DETAILS) ── */}
-            {(activeTab === "store-images" || activeTab === "product-details") && (
+            {/* ── TAB 3 (STORE IMAGES) ── */}
+            {activeTab === "store-images" && (
                 <StoreProductsTab
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}

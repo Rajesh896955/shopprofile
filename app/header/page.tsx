@@ -115,9 +115,6 @@ export default function Header() {
                                 Shop<span className="text-indigo-600">Profile</span>
                             </span>
 
-                            <span className="mt-1 hidden text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 sm:block">
-                                Your Digital Shop
-                            </span>
                         </div>
                     </Link>
                 </div>

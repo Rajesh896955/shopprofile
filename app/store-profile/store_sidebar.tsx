@@ -318,6 +318,11 @@ export const DashboardTopNav: React.FC<DashboardTopNavProps> = ({
 
 // ── Dashboard Footer Card (matching screenshot) ──
 export const DashboardFooterCard: React.FC = () => {
+    return null
+}
+
+/* Removed old DashboardFooterCard JSX */
+const _UnusedDashboardFooterCard: React.FC = () => {
     return (
         <footer className="w-full bg-white rounded-3xl px-5 sm:px-8 lg:px-9 pt-5 sm:pt-8 lg:pt-8 pb-1.5 sm:pb-2 border border-slate-200/80 shadow-2xs mt-3 sm:mt-6">
             {/* Top rounded handle bar matching mobile screenshot - only on mobile */}

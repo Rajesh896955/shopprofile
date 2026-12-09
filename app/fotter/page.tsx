@@ -43,9 +43,6 @@ export default function Footer() {
                                     Shop<span className="text-indigo-400">Profile</span>
                                 </div>
 
-                                <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
-                                    Your Digital Shop
-                                </p>
                             </div>
                         </Link>
 

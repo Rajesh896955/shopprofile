@@ -331,7 +331,7 @@ export const StoreProductsTab: React.FC<StoreProductsTabProps> = ({
                                     </>
                                 ) : (
                                     <>
-                                        <span>Save & Continue</span>
+                                        <span>Complete</span>
                                         <ArrowRight className="w-4 h-4" />
                                     </>
                                 )}
@@ -407,7 +407,7 @@ export const StoreProductsTab: React.FC<StoreProductsTabProps> = ({
                                     </>
                                 ) : (
                                     <>
-                                        <span>Save & Continue</span>
+                                        <span>Complete</span>
                                         <ArrowRight className="w-4 h-4" />
                                     </>
                                 )}
