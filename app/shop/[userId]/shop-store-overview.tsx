@@ -389,7 +389,7 @@ export function ShopStoreOverview({ data }: ShopStoreOverviewProps) {
                         {/* Section Heading: [Our Categories] with clean Action Buttons on the right */}
                         <div className="flex items-center justify-between gap-3 pb-0.5">
                             <h2 className="text-base sm:text-2xl md:text-3xl font-extrabold text-[#0A2540] tracking-tight">
-                                {t.ourCategories}
+                                {categoryMetadata.length > 0 ? t.ourCategories : "Our Products"}
                             </h2>
 
                             {/* Right: Direction & Social Actions cleanly aligned on same row without overlap */}
@@ -472,7 +472,7 @@ export function ShopStoreOverview({ data }: ShopStoreOverviewProps) {
                         </div>
 
                         {/* Category Cards 2-Column Grid (Matching reference UI) */}
-                        {categoryMetadata.length === 0 ? (
+                        {categoryMetadata.length === 0 && products.length === 0 ? (
                             <div className="text-center py-14 px-4 bg-slate-50/80 rounded-2xl sm:rounded-3xl border border-dashed border-slate-200 max-w-md mx-auto">
                                 <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0052FF] flex items-center justify-center mx-auto mb-2.5">
                                     <ShoppingBag className="w-6 h-6" />
@@ -485,46 +485,119 @@ export function ShopStoreOverview({ data }: ShopStoreOverviewProps) {
                                 </p>
                             </div>
                         ) : (
-                            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
-                                {categoryMetadata.map((cat) => {
-                                    const coverImg = cat.images && cat.images.length > 0 ? cat.images[0] : ""
+                            <div className="space-y-8">
+                                {categoryMetadata.length > 0 && (
+                                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
+                                        {categoryMetadata.map((cat) => {
+                                            const coverImg = cat.images && cat.images.length > 0 ? cat.images[0] : ""
 
-                                    return (
-                                        <div
-                                            key={cat.name}
-                                            onClick={() => {
-                                                setSelectedCategory(cat.name)
-                                                setSelectedSubCategory(null)
-                                                setSearchQuery("")
-                                                setShowCategorySearch(false)
-                                            }}
-                                            className="bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all cursor-pointer group flex flex-col active:scale-[0.98] select-none"
-                                        >
-                                            {/* Image (Top of card): aspect-square with gentle padding & object-contain so product photos never crop awkwardly */}
-                                            <div className="relative w-full aspect-square bg-slate-50/60 p-2.5 sm:p-3 flex items-center justify-center overflow-hidden border-b border-slate-100/90">
-                                                {coverImg ? (
-                                                    <img
-                                                        src={coverImg}
-                                                        alt={cat.name}
-                                                        className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-300 drop-shadow-2xs"
-                                                    />
-                                                ) : (
-                                                    <div className="flex flex-col items-center justify-center text-slate-300 group-hover:text-slate-400">
-                                                        <ShoppingBag className="w-10 h-10 stroke-1" />
+                                            return (
+                                                <div
+                                                    key={cat.name}
+                                                    onClick={() => {
+                                                        setSelectedCategory(cat.name)
+                                                        setSelectedSubCategory(null)
+                                                        setSearchQuery("")
+                                                        setShowCategorySearch(false)
+                                                    }}
+                                                    className="bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all cursor-pointer group flex flex-col active:scale-[0.98] select-none"
+                                                >
+                                                    {/* Image (Top of card): aspect-square with gentle padding & object-contain so product photos never crop awkwardly */}
+                                                    <div className="relative w-full aspect-square bg-slate-50/60 p-2.5 sm:p-3 flex items-center justify-center overflow-hidden border-b border-slate-100/90">
+                                                        {coverImg ? (
+                                                            <img
+                                                                src={coverImg}
+                                                                alt={cat.name}
+                                                                className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-300 drop-shadow-2xs"
+                                                            />
+                                                        ) : (
+                                                            <div className="flex flex-col items-center justify-center text-slate-300 group-hover:text-slate-400">
+                                                                <ShoppingBag className="w-10 h-10 stroke-1" />
+                                                            </div>
+                                                        )}
                                                     </div>
-                                                )}
-                                            </div>
 
-                                            {/* Content Footer: Name on Left, ChevronRight on Right */}
-                                            <div className="p-3 sm:p-3.5 flex items-center justify-between gap-1.5 bg-white">
-                                                <h3 className="text-xs sm:text-sm md:text-base font-extrabold text-[#0A2540] group-hover:text-[#0052FF] transition-colors truncate">
-                                                    {cat.name}
-                                                </h3>
-                                                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#0052FF] group-hover:translate-x-0.5 transition-all shrink-0" />
-                                            </div>
+                                                    {/* Content Footer: Name on Left, ChevronRight on Right */}
+                                                    <div className="p-3 sm:p-3.5 flex items-center justify-between gap-1.5 bg-white">
+                                                        <h3 className="text-xs sm:text-sm md:text-base font-extrabold text-[#0A2540] group-hover:text-[#0052FF] transition-colors truncate">
+                                                            {cat.name}
+                                                        </h3>
+                                                        <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#0052FF] group-hover:translate-x-0.5 transition-all shrink-0" />
+                                                    </div>
+                                                </div>
+                                            )
+                                        })}
+                                    </div>
+                                )}
+
+                                {/* Products Grid */}
+                                {products.length > 0 && (
+                                    <div className="space-y-3 sm:space-y-4">
+                                        {categoryMetadata.length > 0 && (
+                                            <h3 className="text-base sm:text-xl font-extrabold text-[#0A2540] tracking-tight">
+                                                Our Products
+                                            </h3>
+                                        )}
+                                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
+                                            {products.map((product) => {
+                                                const prodImg =
+                                                    product.images && product.images.length > 0
+                                                        ? product.images[0]
+                                                        : ""
+
+                                                return (
+                                                    <div
+                                                        key={product.id}
+                                                        onClick={() => data.setSelectedProduct(product)}
+                                                        className="bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all cursor-pointer group flex flex-col active:scale-[0.98] select-none"
+                                                    >
+                                                        <div className="relative w-full aspect-square bg-slate-50/60 p-2.5 sm:p-3 flex items-center justify-center overflow-hidden border-b border-slate-100/90">
+                                                            {prodImg ? (
+                                                                <img
+                                                                    src={prodImg}
+                                                                    alt={product.name}
+                                                                    className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-300 drop-shadow-2xs"
+                                                                />
+                                                            ) : (
+                                                                <div className="flex flex-col items-center justify-center text-slate-300 group-hover:text-slate-400">
+                                                                    <ShoppingBag className="w-10 h-10 stroke-1" />
+                                                                </div>
+                                                            )}
+                                                        </div>
+
+                                                        <div className="p-3 sm:p-3.5 flex flex-col gap-1 bg-white">
+                                                            <h4 className="text-xs sm:text-sm md:text-base font-extrabold text-[#0A2540] group-hover:text-[#0052FF] transition-colors truncate">
+                                                                {product.name}
+                                                            </h4>
+                                                            <div className="flex items-center justify-between gap-2">
+                                                                {product.price !== undefined && product.price !== null && (
+                                                                    <p className="text-xs sm:text-sm font-bold text-[#0052FF]">
+                                                                        ₹{product.price}
+                                                                    </p>
+                                                                )}
+                                                                {product.quantity && (
+                                                                    <span className="text-[11px] sm:text-xs font-semibold text-slate-500 truncate">
+                                                                        {product.quantity}
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                            <button
+                                                                type="button"
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation()
+                                                                    data.setSelectedProduct(product)
+                                                                }}
+                                                                className="mt-2 w-full py-2 px-3 rounded-xl bg-[#0052FF] hover:bg-blue-600 text-white text-xs sm:text-sm font-bold transition-all active:scale-[0.98] cursor-pointer text-center"
+                                                            >
+                                                                View Product
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                )
+                                            })}
                                         </div>
-                                    )
-                                })}
+                                    </div>
+                                )}
                             </div>
                         )}
                     </div>

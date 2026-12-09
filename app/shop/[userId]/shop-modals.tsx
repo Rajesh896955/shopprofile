@@ -184,7 +184,7 @@ export function ProductDetailsModal({
             onClick={onClose}
         >
             <div
-                className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl space-y-4 animate-in zoom-in-95 duration-200 p-5 max-h-[90vh] overflow-y-auto relative"
+                className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl space-y-5 animate-in zoom-in-95 duration-200 p-6 sm:p-8 max-h-[92vh] overflow-y-auto relative"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button
@@ -197,11 +197,11 @@ export function ProductDetailsModal({
 
                 {selectedProduct.images && selectedProduct.images.length > 0 && (
                     <div className="space-y-2.5">
-                        <div className="w-full aspect-square max-h-72 sm:max-h-80 bg-slate-100 rounded-2xl overflow-hidden border border-slate-200/80 flex items-center justify-center relative shadow-xs">
+                        <div className="w-full aspect-square max-h-80 sm:max-h-[420px] bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 flex items-center justify-center relative shadow-xs p-2">
                             <img
                                 src={selectedProduct.images[activeModalImageIndex] || selectedProduct.images[0]}
                                 alt={selectedProduct.name}
-                                className="w-full h-full object-cover object-center"
+                                className="w-full h-full object-contain object-center"
                             />
                         </div>
                         {selectedProduct.images.length > 1 && (
@@ -259,14 +259,14 @@ export function ProductDetailsModal({
                     )}
                 </div>
 
-                <div className="pt-2 flex items-center gap-2">
+                <div className="pt-2 flex items-center gap-3">
                     {cartQuantities[selectedProduct.id] ? (
                         <div className="flex items-center bg-blue-100 text-[#0052FF] rounded-xl shadow-2xs overflow-hidden h-11 flex-1 justify-between px-2 border border-blue-200">
                             <button
                                 type="button"
                                 onClick={(e) => decrementCart(selectedProduct.id, e)}
                                 className="w-10 h-full flex items-center justify-center hover:bg-blue-200 active:bg-blue-300 text-[#0052FF] transition-colors cursor-pointer select-none"
-                                title="Verringern"
+                                title="Decrease"
                             >
                                 <Minus className="w-4 h-4 stroke-[2.5]" />
                             </button>
@@ -286,7 +286,7 @@ export function ProductDetailsModal({
                         <button
                             type="button"
                             onClick={(e) => addToCart(selectedProduct.id, e)}
-                            className="flex-1 py-3 rounded-xl bg-[#0052FF] hover:bg-blue-600 text-white text-xs font-black transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-blue-500/20 active:scale-98"
+                            className="flex-1 py-3 px-4 rounded-xl bg-[#0052FF] hover:bg-blue-600 text-white text-xs sm:text-sm font-black transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-blue-500/20 active:scale-98"
                         >
                             <Plus className="w-4 h-4 stroke-[2.5]" />
                             <span>Add to Cart</span>
@@ -294,10 +294,15 @@ export function ProductDetailsModal({
                     )}
                     <button
                         type="button"
-                        onClick={onClose}
-                        className="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                        onClick={(e) => {
+                            if (!cartQuantities[selectedProduct.id]) {
+                                addToCart(selectedProduct.id, e)
+                            }
+                            onClose()
+                        }}
+                        className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black transition-colors cursor-pointer shadow-md shadow-emerald-600/20 active:scale-98"
                     >
-                        {t.backToMenu}
+                        Buy Now
                     </button>
                 </div>
             </div>

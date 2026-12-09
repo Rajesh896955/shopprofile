@@ -347,7 +347,7 @@ export const ProductCatalogTabs: React.FC<ProductCatalogTabsProps> = ({
                                                         alt={cat.name}
                                                         loading="lazy"
                                                         decoding="async"
-                                                        className="w-full h-full object-cover object-center"
+                                                        className="w-full h-full object-contain object-center"
                                                     />
                                                 ) : (
                                                     <div className="w-full h-full bg-blue-50/90 text-[#0052FF] flex items-center justify-center">
@@ -488,7 +488,7 @@ export const ProductCatalogTabs: React.FC<ProductCatalogTabsProps> = ({
                                                         alt={cat.name}
                                                         loading="lazy"
                                                         decoding="async"
-                                                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                                                        className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-300"
                                                     />
                                                 ) : (
                                                     <div className="w-full h-full bg-blue-50/60 text-[#0052FF] flex flex-col items-center justify-center">
@@ -813,7 +813,7 @@ export const ProductCatalogTabs: React.FC<ProductCatalogTabsProps> = ({
                                                         alt={product.name}
                                                         loading="lazy"
                                                         decoding="async"
-                                                        className="w-full h-full object-cover object-center"
+                                                        className="w-full h-full object-contain object-center"
                                                     />
                                                 ) : (
                                                     <span className="text-3xl select-none">{theme.defaultIcon}</span>
@@ -960,7 +960,7 @@ export const ProductCatalogTabs: React.FC<ProductCatalogTabsProps> = ({
                                                         alt={product.name}
                                                         loading="lazy"
                                                         decoding="async"
-                                                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                                                        className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-300"
                                                     />
                                                 ) : (
                                                     <div className="flex flex-col items-center justify-center text-slate-300 group-hover:text-slate-400 transition-colors">

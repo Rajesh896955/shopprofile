@@ -265,6 +265,14 @@ export const sanitizeHtml = (rawHtml: string): string => {
         .replace(/javascript:[^"']*/gi, "")
 }
 
+const canvasToAvifDataUrl = (canvas: HTMLCanvasElement, quality: number): string => {
+    const avif = canvas.toDataURL("image/avif", quality)
+    if (avif.startsWith("data:image/avif")) return avif
+    const webp = canvas.toDataURL("image/webp", quality)
+    if (webp.startsWith("data:image/webp")) return webp
+    return canvas.toDataURL("image/jpeg", quality)
+}
+
 export const compressImageFile = (
     file: File,
     maxWidth = 800,
@@ -274,7 +282,7 @@ export const compressImageFile = (
 ): Promise<string> => {
     return new Promise((resolve, reject) => {
         // Validate MIME type
-        const validTypes = ["image/jpeg", "image/png", "image/webp", "image/jpg", "image/gif"]
+        const validTypes = ["image/jpeg", "image/png", "image/webp", "image/avif", "image/jpg", "image/gif"]
         if (!file.type || !validTypes.includes(file.type.toLowerCase())) {
             return reject(new Error("INVALID_FORMAT"))
         }
@@ -321,7 +329,7 @@ export const compressImageFile = (
                     const sx = (origWidth - side) / 2
                     const sy = (origHeight - side) / 2
                     ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize)
-                    return resolve(canvas.toDataURL("image/jpeg", quality))
+                    return resolve(canvasToAvifDataUrl(canvas, quality))
                 }
 
                 if (canvasWidth > canvasHeight) {
@@ -346,7 +354,7 @@ export const compressImageFile = (
                 }
 
                 ctx.drawImage(img, 0, 0, canvasWidth, canvasHeight)
-                resolve(canvas.toDataURL("image/jpeg", quality))
+                resolve(canvasToAvifDataUrl(canvas, quality))
             }
             img.onerror = () => reject(new Error("CORRUPT_IMAGE"))
         }

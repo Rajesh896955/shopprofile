@@ -2,13 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
     Mail,
     ArrowUpRight,
 } from "lucide-react";
 
 export default function Footer() {
+    const pathname = usePathname();
     const year = new Date().getFullYear();
+
+    if (pathname?.startsWith("/shop")) {
+        return null;
+    }
 
     return (
         <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">

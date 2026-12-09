@@ -28,13 +28,8 @@ export { ShopModals, ShopLoadingView, ShopTrialExpiredView } from "./shop-modals
 
 export default function PublicShopPage({ params }: ShopPageProps) {
     const routeParams = useParams()
-    let rawUserId = ""
-    try {
-        const resolvedParams = params && typeof (params as any).then === "function" ? use(params) : params
-        rawUserId = (resolvedParams as any)?.userId || (routeParams?.userId as string) || ""
-    } catch {
-        rawUserId = (routeParams?.userId as string) || ""
-    }
+    const resolvedParams = params && typeof (params as any).then === "function" ? use(params) : params
+    const rawUserId = (resolvedParams as any)?.userId || (routeParams?.userId as string) || ""
 
     let userId = ""
     try {

@@ -60,7 +60,7 @@ const englishTranslations = {
     noProductsFound: "No products found",
     tryDifferentSearch: "Try a different search query.",
     noProductsInCategory: "No products available in this category.",
-    portionSize: "Portion / Size:",
+    portionSize: "Size:",
     listView: "List View",
     gridView: "Grid View",
     favorite: "Favorite",
@@ -575,35 +575,7 @@ export function useShopData(userId: string) {
             }
         })
 
-        // 2. Also incorporate any categories found directly in products (only if inStock === true)
-        products.forEach((p) => {
-            if (p.inStock !== true) return
-            const rawName = p.categoryName && p.categoryName.trim() ? p.categoryName.trim() : "General"
-            // If rawName starts with cat-, try to find if it corresponds to a category in shopCategories
-            const foundCat = shopCategories.find(
-                (c) => c?.id === rawName || c?.id?.toLowerCase() === rawName.toLowerCase() || c?.name?.toLowerCase() === rawName.toLowerCase()
-            )
-            const resolvedName = foundCat ? foundCat.name.trim() : (rawName.startsWith("cat-") ? rawName.replace(/^cat-/, "") : rawName)
-            if (!resolvedName || resolvedName.toLowerCase() === "fruits") return
-
-            const normKey = resolvedName.toLowerCase()
-            if (!map.has(normKey)) {
-                map.set(normKey, {
-                    name: resolvedName,
-                    count: 0,
-                    images: [],
-                    subtitle: ""
-                })
-            }
-            const data = map.get(normKey)!
-            if (p.images && p.images.length > 0) {
-                p.images.forEach((img) => {
-                    if (img && !data.images.includes(img)) data.images.push(img)
-                })
-            }
-        })
-
-        // 3. Calculate actual product counts & subtitles strictly for inStock === true (exclude empty categories)
+        // 2. Calculate actual product counts & subtitles strictly for inStock === true (exclude empty categories)
         return Array.from(map.values())
             .map((cat) => {
                 const catProducts = products.filter((p) => p.inStock === true && isProductInCategory(p, cat.name, shopCategories))
@@ -819,7 +791,7 @@ export function useShopData(userId: string) {
             } else if (navigator?.clipboard?.writeText) {
                 navigator.clipboard.writeText(window.location.href)
                     .then(() => toast.success(t.linkCopied))
-                    .catch(() => {})
+                    .catch(() => { })
             }
         }
     }

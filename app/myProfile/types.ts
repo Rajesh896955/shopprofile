@@ -247,6 +247,14 @@ export const sanitizeHtml = (rawHtml: string): string => {
         .replace(/javascript:[^"']*/gi, "")
 }
 
+const canvasToAvifDataUrl = (canvas: HTMLCanvasElement, quality: number): string => {
+    const avif = canvas.toDataURL("image/avif", quality)
+    if (avif.startsWith("data:image/avif")) return avif
+    const webp = canvas.toDataURL("image/webp", quality)
+    if (webp.startsWith("data:image/webp")) return webp
+    return canvas.toDataURL("image/jpeg", quality)
+}
+
 export const compressImageFile = (file: File, maxWidth = 800, maxHeight = 800, quality = 0.75): Promise<string> => {
     return new Promise((resolve, reject) => {
         const reader = new FileReader()
@@ -281,7 +289,7 @@ export const compressImageFile = (file: File, maxWidth = 800, maxHeight = 800, q
                 }
 
                 ctx.drawImage(img, 0, 0, width, height)
-                resolve(canvas.toDataURL("image/jpeg", quality))
+                resolve(canvasToAvifDataUrl(canvas, quality))
             }
             img.onerror = () => resolve(dataUrl)
         }

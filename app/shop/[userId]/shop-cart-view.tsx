@@ -37,7 +37,7 @@ export function ShopCartView({ data }: ShopCartViewProps) {
     return (
         <div className="min-h-screen bg-[#F8FAFC] text-slate-900 pb-28 animate-in fade-in duration-150 flex flex-col justify-between">
             {/* Sticky Top Header: [ ← ]   Cart (Count)   [ Clear All ] */}
-            <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 py-3.5 sm:py-4 border-b border-slate-200/80 flex items-center justify-between gap-3 max-w-2xl mx-auto w-full shadow-2xs">
+            <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 py-3.5 sm:py-4 border-b border-slate-200/80 flex items-center justify-between gap-3 max-w-6xl mx-auto w-full shadow-2xs">
                 <button
                     type="button"
                     onClick={() => setShowCartModal(false)}
@@ -56,23 +56,11 @@ export function ShopCartView({ data }: ShopCartViewProps) {
                     </p>
                 </div>
 
-                <div className="shrink-0 -mr-1">
-                    {cartProducts.length > 0 ? (
-                        <button
-                            type="button"
-                            onClick={clearCart}
-                            className="text-xs text-rose-600 hover:text-rose-700 font-bold px-2.5 py-1.5 rounded-xl hover:bg-rose-50 transition-colors cursor-pointer"
-                        >
-                            {t.clearAll}
-                        </button>
-                    ) : (
-                        <div className="w-10" />
-                    )}
-                </div>
+                <div className="w-10 shrink-0" />
             </div>
 
             {/* Main Content Area */}
-            <div className="max-w-2xl mx-auto w-full px-4 pt-4 flex-1 space-y-4">
+            <div className="max-w-6xl mx-auto w-full px-4 pt-4 flex-1 space-y-4">
                 {cartProducts.length === 0 ? (
                     /* Empty Cart State */
                     <div className="text-center py-16 px-4 bg-white rounded-3xl border border-dashed border-slate-200 shadow-2xs space-y-4 my-6">
@@ -99,10 +87,10 @@ export function ShopCartView({ data }: ShopCartViewProps) {
                         </div>
                     </div>
                 ) : (
-                    /* Cart Items List */
-                    <div className="space-y-4">
-                        {/* Products List Card */}
-                        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-2xs divide-y divide-slate-100 overflow-hidden p-3 sm:p-4">
+                    /* Cart Items & Order Summary */
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+                        {/* Left: Products List Card */}
+                        <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-2xs divide-y divide-slate-100 overflow-hidden p-3 sm:p-5">
                             {cartProducts.map((product) => {
                                 const coverImg = product.images && product.images.length > 0 ? product.images[0] : ""
                                 const subtitleText = product.quantity || product.description || ""
@@ -114,12 +102,12 @@ export function ShopCartView({ data }: ShopCartViewProps) {
                                         className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3"
                                     >
                                         {/* Image */}
-                                        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-100 border border-slate-200/80 overflow-hidden shrink-0 flex items-center justify-center">
+                                        <div className="w-24 h-24 sm:w-36 sm:h-36 rounded-2xl bg-slate-50 border border-slate-200/80 overflow-hidden shrink-0 flex items-center justify-center p-1.5">
                                             {coverImg ? (
                                                 <img
                                                     src={coverImg}
                                                     alt={product.name}
-                                                    className="w-full h-full object-cover"
+                                                    className="w-full h-full object-contain"
                                                 />
                                             ) : (
                                                 <ShoppingBag className="w-6 h-6 text-slate-300 stroke-1" />
@@ -186,8 +174,8 @@ export function ShopCartView({ data }: ShopCartViewProps) {
                             })}
                         </div>
 
-                        {/* Order Receipt Summary */}
-                        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
+                        {/* Right: Order Receipt Summary */}
+                        <div className="lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3">
                             <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider">
                                 Order Summary
                             </h4>
@@ -204,15 +192,52 @@ export function ShopCartView({ data }: ShopCartViewProps) {
                                     </span>
                                 </div>
                             </div>
+
+                            {/* Desktop Actions (inline inside Order Summary card) */}
+                            <div className="hidden lg:flex flex-col gap-2.5 pt-3 border-t border-slate-100">
+                                {businessPhone ? (
+                                    <a
+                                        href={`https://wa.me/${businessPhone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                                            `Hello ${businessName}, I would like to order the following items:\n\n` +
+                                            cartProducts.map((p) => `- ${cartQuantities[p.id]}x ${p.name} (${p.price})`).join("\n") +
+                                            `\n\nTotal: ${cartTotalPrice}`
+                                        )}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black transition-all shadow-md shadow-emerald-600/20 active:scale-[0.99] text-center cursor-pointer flex items-center justify-center gap-2"
+                                    >
+                                        <span>Order via WhatsApp</span>
+                                        <ChevronRight className="w-4 h-4" />
+                                    </a>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            toast.success("Cart saved!")
+                                            setShowCartModal(false)
+                                        }}
+                                        className="w-full py-3.5 px-5 rounded-2xl bg-[#0052FF] hover:bg-blue-600 text-white text-sm font-black transition-all shadow-md shadow-blue-500/20 active:scale-[0.99] text-center cursor-pointer"
+                                    >
+                                        Proceed with Order
+                                    </button>
+                                )}
+                                <button
+                                    type="button"
+                                    onClick={() => setShowCartModal(false)}
+                                    className="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-all active:scale-[0.99] cursor-pointer"
+                                >
+                                    {t.continueShopping}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 )}
             </div>
 
-            {/* Sticky Bottom Actions Bar (when products in cart) */}
+            {/* Sticky Bottom Actions Bar (mobile/tablet only) */}
             {cartProducts.length > 0 && (
-                <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-3 px-4 shadow-lg">
-                    <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
+                <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200/90 py-3 px-4 shadow-lg">
+                    <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
                         <button
                             type="button"
                             onClick={() => setShowCartModal(false)}

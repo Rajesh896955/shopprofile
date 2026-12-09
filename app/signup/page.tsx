@@ -17,10 +17,8 @@ export default function SignupPage() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [confirmPassword, setConfirmPassword] = useState("");
 
     const [showPassword, setShowPassword] = useState(false);
-    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const [loading, setLoading] = useState(false);
     const [googleLoading, setGoogleLoading] = useState(false);
@@ -31,18 +29,13 @@ export default function SignupPage() {
 
         setError("");
 
-        if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+        if (!name.trim() || !email.trim() || !password) {
             setError("Please fill in all fields.");
             return;
         }
 
         if (password.length < 6) {
             setError("Password must be at least 6 characters.");
-            return;
-        }
-
-        if (password !== confirmPassword) {
-            setError("Passwords do not match.");
             return;
         }
 
@@ -290,41 +283,6 @@ export default function SignupPage() {
                                     </div>
                                 </div>
 
-                                <div>
-                                    <label
-                                        htmlFor="confirmPassword"
-                                        className="mb-1 sm:mb-1.5 block text-xs sm:text-sm font-semibold text-slate-700"
-                                    >
-                                        Confirm password
-                                    </label>
-
-                                    <div className="relative">
-                                        <input
-                                            id="confirmPassword"
-                                            type={showConfirmPassword ? "text" : "password"}
-                                            autoComplete="new-password"
-                                            placeholder="Repeat your password"
-                                            value={confirmPassword}
-                                            onChange={(e) => setConfirmPassword(e.target.value)}
-                                            className="w-full rounded-xl text-black border border-slate-200 bg-slate-50 px-3.5 py-2.5 sm:px-4 sm:py-3 pr-11 text-sm outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-900/5"
-                                        />
-
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                setShowConfirmPassword((value) => !value)
-                                            }
-                                            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-500 hover:bg-slate-200/60 hover:text-slate-900 transition-colors"
-                                            aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-                                        >
-                                            {showConfirmPassword ? (
-                                                <EyeOff className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
-                                            ) : (
-                                                <Eye className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
-                                            )}
-                                        </button>
-                                    </div>
-                                </div>
 
                                 <p className="text-[11px] sm:text-xs leading-normal sm:leading-5 text-slate-500 pt-0.5">
                                     By creating an account, you agree to our{" "}

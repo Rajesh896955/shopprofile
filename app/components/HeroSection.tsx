@@ -51,6 +51,17 @@ export default function HeroSection() {
                             <TrustBadge label="Mobile friendly" />
                             <TrustBadge label="Start for free" />
                         </div>
+
+                        {/* CTA Button */}
+                        <div className="mt-7 flex flex-wrap items-center gap-4">
+                            <Link
+                                href="/login"
+                                className="group inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#2563eb] via-[#3b82f6] to-[#6366f1] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_30px_-5px_rgba(59,130,246,0.5)] transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_14px_36px_-5px_rgba(59,130,246,0.65)] active:scale-[0.98]"
+                            >
+                                <span>Create Digital Profile</span>
+                                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                            </Link>
+                        </div>
                     </div>
 
                     {/* Right Column: 3D Phone Mockup on Pedestal & Floating Cards */}

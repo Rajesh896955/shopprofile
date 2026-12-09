@@ -345,7 +345,7 @@ export function useProductController({
             ? editingProduct!.id
             : doc(collection(db, "shopProducts")).id
 
-        const isProductInStock = Boolean(editingProduct?.inStock === true)
+        const isProductInStock = isEditing ? Boolean(editingProduct?.inStock === true) : true
 
         const localProductPayload: ProductItem = {
             id: targetProdId,
