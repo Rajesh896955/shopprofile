@@ -41,7 +41,7 @@ const plans = [
         price: 0,
         period: "for 14 days",
         duration: "14 Days",
-        productLimit: "50 Products",
+        productLimit: "20 Products",
         icon: Clock,
         popular: false,
         bestValue: false,
@@ -49,7 +49,7 @@ const plans = [
         href: "/signup",
         features: [
             "14 Days full trial access",
-            "Up to 50 products",
+            "Up to 20 products",
             "Digital shop profile & custom URL",
             "QR code menu scanner",
             "Product categories & images",
