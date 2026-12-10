@@ -10,6 +10,8 @@ import {
     Zap,
     Building2,
     HelpCircle,
+    CreditCard,
+    QrCode,
     ArrowRight,
     Crown,
     Clock,
@@ -285,7 +287,8 @@ export default function PricingPage() {
     const [userName, setUserName] = useState("");
     const [userPhone, setUserPhone] = useState("");
     const [userEmail, setUserEmail] = useState("");
-
+    const [showQRCode, setShowQRCode] = useState(false);
+    const [paymentCompleted, setPaymentCompleted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
 
@@ -744,59 +747,222 @@ export default function PricingPage() {
                             </div>
 
                             {/* Content */}
-                            <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
+
+                            <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
+
                                 {isSuccess ? (
-                                    <div className="py-6 px-2 text-center space-y-4">
-                                        <div className="w-16 h-16 rounded-3xl bg-emerald-50 border-2 border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto shadow-xs">
-                                            <CheckCircle2 className="w-9 h-9" />
-                                        </div>
+                                    <div className="py-4 px-1 space-y-5">
 
-                                        <div className="space-y-1.5">
-                                            <h4 className="text-xl font-black text-[#0A2540]">
-                                                Booking Received! 🎉
-                                            </h4>
-                                            <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
-                                                Thank you, <strong className="text-slate-900">{userName}</strong>! Your booking for <strong className="text-[#0052FF]">{selectedPlan.name} (₹{selectedPlan.price})</strong> has been saved.
-                                            </p>
-                                        </div>
+                                        {!showQRCode ? (
+                                            <>
 
-                                        <div className="pt-2 space-y-2.5">
-                                            {/* WhatsApp Upgrade Button */}
-                                            <button
-                                                type="button"
-                                                onClick={handleWhatsAppUpgrade}
-                                                className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black text-xs sm:text-sm transition-all shadow-md shadow-emerald-600/25 flex items-center justify-center gap-2 cursor-pointer"
-                                            >
-                                                <WhatsAppIcon className="w-4 h-4 fill-white" />
-                                                <span>Upgrade</span>
-                                            </button>
 
-                                            <button
-                                                type="button"
-                                                onClick={() => setIsModalOpen(false)}
-                                                className="w-full py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all cursor-pointer"
-                                            >
-                                                Done / Close
-                                            </button>
-                                        </div>
+                                                {/* QR Code Preview Card */}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowQRCode(true)}
+                                                    className="group w-full text-left bg-white border-2 border-blue-100 hover:border-blue-500 rounded-2xl p-3 sm:p-4 shadow-sm hover:shadow-md transition-all cursor-pointer"
+                                                >
+                                                    <div className="flex items-center justify-between mb-3">
+                                                        <div className="flex items-center gap-2">
+                                                            <QrCode className="w-5 h-5 text-blue-600" />
+                                                            <span className="font-extrabold text-sm text-slate-900">
+                                                                Payment QR Code
+                                                            </span>
+                                                        </div>
+
+                                                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                                                            UPI
+                                                        </span>
+                                                    </div>
+
+                                                    <div className="flex items-center gap-3 sm:gap-4">
+                                                        <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-white border border-slate-200 rounded-xl p-2">
+                                                            <img
+                                                                src="/qrCode/payments.png"
+                                                                alt="Payment QR Code Preview"
+                                                                className="w-full h-full object-contain"
+                                                            />
+                                                        </div>
+
+                                                        <div className="flex-1 min-w-0 space-y-2">
+                                                            <h4 className="font-bold text-sm sm:text-base text-slate-800">
+                                                                Scan & Pay
+                                                            </h4>
+
+                                                            <p className="text-xs text-slate-500 leading-relaxed">
+                                                                Click here to view the full QR code and make your payment.
+                                                            </p>
+
+                                                            <span className="inline-flex items-center gap-1 text-blue-600 text-xs font-extrabold group-hover:gap-2 transition-all">
+                                                                View QR Code
+                                                                <ArrowRight className="w-4 h-4" />
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </button>
+
+                                                {/* Payment Instructions */}
+                                                <div className="bg-slate-50 border border-slate-100 rounded-xl p-4 space-y-3">
+                                                    <h4 className="text-sm font-extrabold text-slate-800">
+                                                        Payment Instructions
+                                                    </h4>
+
+                                                    {[
+                                                        "Open any UPI payment application.",
+                                                        "Click on the QR code above.",
+                                                        "Scan the QR code and complete your payment.",
+                                                    ].map((step, index) => (
+                                                        <div key={index} className="flex items-start gap-2.5">
+                                                            <span className="w-5 h-5 shrink-0 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center">
+                                                                {index + 1}
+                                                            </span>
+
+                                                            <p className="text-xs sm:text-sm text-slate-600">
+                                                                {step}
+                                                            </p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+
+                                                {/* Payment Completed Button */}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setPaymentCompleted(true)}
+                                                    disabled={paymentCompleted}
+                                                    className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2"
+                                                >
+                                                    <CheckCircle2 className="w-4 h-4" />
+                                                    {paymentCompleted
+                                                        ? "Confirmation Submitted"
+                                                        : "I Have Completed Payment"}
+                                                </button>
+
+                                                {/* Confirmation Message */}
+                                                {paymentCompleted && (
+                                                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center space-y-2">
+                                                        <CheckCircle2 className="w-7 h-7 text-emerald-600 mx-auto" />
+
+                                                        <h4 className="text-sm font-extrabold text-emerald-800">
+                                                            Payment Confirmation Submitted
+                                                        </h4>
+
+                                                        <p className="text-xs text-emerald-700">
+                                                            Your payment confirmation has been recorded on this screen.
+                                                            Please wait for payment verification.
+                                                        </p>
+                                                    </div>
+                                                )}
+                                            </>
+                                        ) : (
+                                            <>
+                                                {/* Full QR Code Screen */}
+                                                <div className="text-center space-y-2">
+                                                    <div className="mx-auto w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center">
+                                                        <QrCode className="w-6 h-6 text-blue-600" />
+                                                    </div>
+
+                                                    <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                                                        Scan & Make Payment
+                                                    </h3>
+
+                                                    <p className="text-xs sm:text-sm text-slate-500">
+                                                        Scan this QR code using any UPI payment app.
+                                                    </p>
+                                                </div>
+
+                                                {/* Full QR Image */}
+                                                <div className="w-full max-w-[340px] mx-auto bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+                                                    <img
+                                                        src="/qrCode/payments.png"
+                                                        alt="Full Payment QR Code"
+                                                        className="w-full aspect-square object-contain"
+                                                    />
+
+                                                    <div className="mt-3 text-center">
+                                                        <p className="text-xs font-bold text-slate-700">
+                                                            Scan QR Code to Pay
+                                                        </p>
+
+                                                        <p className="text-[11px] text-slate-500 mt-1">
+                                                            Use Google Pay, PhonePe, Paytm or any UPI app.
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                {/* Back Button */}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowQRCode(false)}
+                                                    className="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all"
+                                                >
+                                                    Back to Payment
+                                                </button>
+
+                                                {/* Payment Completed */}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setPaymentCompleted(true)}
+                                                    disabled={paymentCompleted}
+                                                    className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition-all"
+                                                >
+                                                    {paymentCompleted
+                                                        ? "Confirmation Submitted"
+                                                        : "I Have Completed Payment"}
+                                                </button>
+
+                                                {paymentCompleted && (
+                                                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+                                                        <p className="text-sm font-bold text-emerald-800">
+                                                            Payment Confirmation Submitted
+                                                        </p>
+                                                        <p className="text-xs text-emerald-700 mt-1">
+                                                            Please wait for payment verification.
+                                                        </p>
+                                                    </div>
+                                                )}
+                                            </>
+                                        )}
+
+                                        {/* Close Button */}
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setIsModalOpen(false);
+                                                setShowQRCode(false);
+                                                setPaymentCompleted(false);
+                                            }}
+                                            className="w-full py-2.5 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-bold transition-all"
+                                        >
+                                            Close
+                                        </button>
+
                                     </div>
                                 ) : (
-                                    <form onSubmit={handleSubmitBooking} className="space-y-3.5">
+
+                                    /* Booking Form */
+                                    <form
+                                        onSubmit={handleSubmitBooking}
+                                        className="space-y-3.5"
+                                    >
                                         <div className="space-y-3">
+
                                             {/* Name */}
                                             <div className="space-y-1">
                                                 <label className="block text-xs font-bold text-slate-700">
                                                     Full Name *
                                                 </label>
+
                                                 <div className="relative">
                                                     <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+
                                                     <input
                                                         type="text"
                                                         required
                                                         placeholder="e.g. Rahul Sharma"
                                                         value={userName}
                                                         onChange={(e) => setUserName(e.target.value)}
-                                                        className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0052FF] focus:bg-white transition-all shadow-2xs"
+                                                        className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0052FF] focus:bg-white transition-all"
                                                     />
                                                 </div>
                                             </div>
@@ -806,15 +972,17 @@ export default function PricingPage() {
                                                 <label className="block text-xs font-bold text-slate-700">
                                                     Phone / WhatsApp Number *
                                                 </label>
+
                                                 <div className="relative">
                                                     <Phone className="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+
                                                     <input
                                                         type="tel"
                                                         required
                                                         placeholder="e.g. 8920504484"
                                                         value={userPhone}
                                                         onChange={(e) => setUserPhone(e.target.value)}
-                                                        className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0052FF] focus:bg-white transition-all shadow-2xs"
+                                                        className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0052FF] focus:bg-white transition-all"
                                                     />
                                                 </div>
                                             </div>
@@ -824,27 +992,29 @@ export default function PricingPage() {
                                                 <label className="block text-xs font-bold text-slate-700">
                                                     Email ID *
                                                 </label>
+
                                                 <div className="relative">
                                                     <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+
                                                     <input
                                                         type="email"
                                                         required
                                                         placeholder="e.g. rahul@example.com"
                                                         value={userEmail}
                                                         onChange={(e) => setUserEmail(e.target.value)}
-                                                        className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0052FF] focus:bg-white transition-all shadow-2xs"
+                                                        className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0052FF] focus:bg-white transition-all"
                                                     />
                                                 </div>
                                             </div>
+
                                         </div>
 
-                                        {/* Action Buttons */}
-                                        <div className="pt-2 space-y-2">
-                                            {/* Submit Booking Button */}
+                                        {/* Continue Button */}
+                                        <div className="pt-2">
                                             <button
                                                 type="submit"
                                                 disabled={isSubmitting}
-                                                className="w-full py-3 px-4 rounded-xl bg-[#0052FF] hover:bg-blue-600 active:scale-98 disabled:opacity-60 text-white font-black text-xs sm:text-sm transition-all shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 cursor-pointer"
+                                                className="w-full py-3 px-4 rounded-xl bg-[#0052FF] hover:bg-blue-600 active:scale-[0.98] disabled:opacity-60 text-white font-black text-xs sm:text-sm transition-all shadow-md shadow-blue-500/25 flex items-center justify-center gap-2 cursor-pointer"
                                             >
                                                 {isSubmitting ? (
                                                     <>
@@ -853,15 +1023,18 @@ export default function PricingPage() {
                                                     </>
                                                 ) : (
                                                     <>
-                                                        <Send className="w-4 h-4" />
-                                                        <span>Submit</span>
+                                                        <CreditCard className="w-4 h-4" />
+                                                        <span>Continue to Payment</span>
                                                     </>
                                                 )}
                                             </button>
                                         </div>
+
                                     </form>
                                 )}
+
                             </div>
+
                         </div>
                     </div>,
                     document.body
