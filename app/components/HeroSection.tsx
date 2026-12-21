@@ -29,11 +29,12 @@ export default function HeroSection() {
                         </div>
 
                         {/* Headline */}
-                        <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px] xl:text-[62px]">
-                            Turn your shop into a{" "}
-                            <span className="block bg-gradient-to-r from-[#38bdf8] via-[#60a5fa] to-[#c084fc] bg-clip-text text-transparent">
-                                digital experience.
-                            </span>
+                        <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[54px] xl:text-[60px]">
+                            Create Your{" "}
+                            <span className="bg-gradient-to-r from-[#38bdf8] via-[#60a5fa] to-[#c084fc] bg-clip-text text-transparent">
+                                Digital Shop Profile
+                            </span>{" "}
+                            &amp; Grow Your Business Online.
                         </h1>
 
                         {/* Subtitle */}

@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://shopprofiles.in";
-
   return {
     rules: [
       {
@@ -12,27 +11,18 @@ export default function robots(): MetadataRoute.Robots {
           "/api/",
           "/myProfile",
           "/myProfile/",
+          "/store-profile",
+          "/store-profile/",
           "/dashboard",
           "/dashboard/",
-          "/header",
-          "/fotter",
-        ],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        disallow: [
-          "/api/",
-          "/myProfile",
-          "/myProfile/",
-          "/dashboard",
-          "/dashboard/",
+          "/login",
+          "/signup",
           "/header",
           "/fotter",
         ],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

@@ -13,6 +13,13 @@ export const metadata = {
     title: "Return & Refund Policy",
     description:
         "Read ShopProfile's return and refund policy, including cancellation timelines, refund eligibility and refund processing times.",
+    alternates: {
+        canonical: "/return-refund-policy",
+    },
+    robots: {
+        index: false,
+        follow: true,
+    },
 };
 
 export default function ReturnRefundPolicyPage() {

@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import "./globals.css";
 import Header from "./header/page";
 import Footer from "./fotter/page";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -11,36 +12,34 @@ const inter = Inter({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://shopprofiles.in";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "ShopProfile — Create Your Digital Shop Profile",
-    template: "%s | ShopProfile",
+    default: "ShopProfiles — Create Your Digital Shop Profile Online",
+    template: "%s | ShopProfiles",
   },
 
   description:
-    "Create your digital shop profile, showcase products, share your business and connect with customers using one simple link or QR code.",
+    "Create your digital shop profile, showcase an online product catalogue, and share your business with customers using one simple link or QR code.",
 
   keywords: [
-    "ShopProfile",
     "Digital Shop Profile",
-    "Online Shop Catalog",
-    "QR Code Menu",
-    "Shop Website Maker",
-    "Digital Storefront",
-    "Small Business Website",
-    "Product Showcase",
+    "Create Digital Shop Profile",
+    "Online Shop Profile",
+    "Digital Business Profile",
+    "Online Product Catalogue",
+    "QR Code for Shop",
+    "Digital Visiting Card for Business",
+    "ShopProfiles",
   ],
 
-  authors: [{ name: "ShopProfile Team" }],
-  creator: "ShopProfile",
-  publisher: "ShopProfile",
+  authors: [{ name: "ShopProfiles Team" }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
 
   alternates: {
-    canonical: "./",
+    canonical: SITE_URL,
   },
 
   robots: {
@@ -58,27 +57,27 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteUrl,
-    siteName: "ShopProfile",
-    title: "ShopProfile — Create Your Digital Shop Profile",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "ShopProfiles — Create Your Digital Shop Profile Online",
     description:
-      "Create your digital shop profile, showcase products, share your business and connect with customers using one simple link or QR code.",
+      "Create your digital shop profile, showcase an online product catalogue, and share your business with customers using one simple link or QR code.",
     images: [
       {
-        url: "/images/hero.png",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "ShopProfile Preview",
+        alt: "ShopProfiles Digital Shop Profile Preview",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "ShopProfile — Create Your Digital Shop Profile",
+    title: "ShopProfiles — Create Your Digital Shop Profile Online",
     description:
-      "Create your digital shop profile, showcase products, share your business and connect with customers using one simple link or QR code.",
-    images: ["/images/hero.png"],
+      "Create your digital shop profile, showcase an online product catalogue, and share your business with customers using one simple link or QR code.",
+    images: [DEFAULT_OG_IMAGE],
   },
 
   verification: {
@@ -99,11 +98,33 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "ShopProfile",
-    url: siteUrl,
-    description:
-      "Create your digital shop profile, showcase products, share your business and connect with customers using one simple link or QR code.",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description:
+          "Create your digital shop profile, showcase products, share your business and connect with customers using one simple link or QR code.",
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: "shopprofile8969@gmail.com",
+          contactType: "customer support",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+      },
+    ],
   };
 
   return (
