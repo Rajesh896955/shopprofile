@@ -6,7 +6,6 @@ import HowItWorksSection from "./components/HowItWorksSection";
 import QRSection from "./components/QRSection";
 import BenefitsSection from "./components/BenefitsSection";
 import HomeFAQSection from "./components/HomeFAQSection";
-import FinalCTASection from "./components/FinalCTASection";
 
 export default function HomePage() {
   return (
@@ -34,9 +33,6 @@ export default function HomePage() {
 
       {/* 8. Homepage FAQs & Internal Links */}
       <HomeFAQSection />
-
-      {/* 9. Final CTA Banner */}
-      <FinalCTASection />
     </main>
   );
 }

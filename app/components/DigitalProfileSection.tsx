@@ -8,7 +8,7 @@ import {
 export default function DigitalProfileSection() {
     return (
         <section className="bg-slate-50 px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
-            <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-24">
+            <div className="mx-auto grid max-w-7xl items-center gap-6 sm:gap-14 lg:grid-cols-2 lg:gap-24">
 
                 <div>
                     <Image
@@ -24,7 +24,7 @@ export default function DigitalProfileSection() {
                 {/* Content */}
                 <div>
 
-                    <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
+                    <h2 className="mt-0 text-3xl font-bold tracking-tight text-slate-950 sm:mt-4 sm:text-4xl lg:text-5xl">
                         One profile.
                         <span className="block text-indigo-600">
                             Your entire business.

@@ -19,7 +19,7 @@ export default function FeaturesSection() {
                     description="ShopProfile gives you simple tools to create, manage and share your digital business presence."
                 />
 
-                <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 lg:grid-cols-3">
 
                     <FeatureCard
                         icon={<Store />}
@@ -99,23 +99,27 @@ function FeatureCard({
     description: string;
 }) {
     return (
-        <div className="group rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/40">
+        <div className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3.5 transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/40 sm:rounded-3xl sm:p-7">
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white">
-                <div className="h-5 w-5">
-                    {icon}
+            <div>
+                <div className="flex items-center gap-2.5 sm:gap-4">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition group-hover:bg-indigo-600 group-hover:text-white sm:h-12 sm:w-12 sm:rounded-2xl">
+                        <div className="h-4 w-4 sm:h-5 sm:w-5">
+                            {icon}
+                        </div>
+                    </div>
+
+                    <h3 className="text-sm font-bold leading-tight text-slate-900 sm:text-lg">
+                        {title}
+                    </h3>
                 </div>
+
+                <p className="mt-2.5 text-xs leading-5 text-slate-500 sm:mt-4 sm:text-sm sm:leading-7">
+                    {description}
+                </p>
             </div>
 
-            <h3 className="mt-6 text-lg font-bold text-slate-900">
-                {title}
-            </h3>
-
-            <p className="mt-3 text-sm leading-7 text-slate-500">
-                {description}
-            </p>
-
-            <div className="mt-5 flex items-center gap-1 text-sm font-semibold text-indigo-600 opacity-0 transition group-hover:opacity-100">
+            <div className="hidden sm:mt-5 sm:flex sm:items-center sm:gap-1 sm:text-sm sm:font-semibold sm:text-indigo-600 sm:opacity-0 sm:transition sm:group-hover:opacity-100">
                 Learn more
                 <ArrowRight className="h-4 w-4" />
             </div>

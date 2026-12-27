@@ -36,7 +36,7 @@ export default function HomeFAQSection() {
   };
 
   return (
-    <section className="bg-slate-50 py-16 sm:py-20">
+    <section className="bg-slate-50 py-6 sm:py-10">
       <JsonLd data={faqJsonLd} />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">

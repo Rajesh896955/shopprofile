@@ -25,7 +25,7 @@ export default function BenefitsSection() {
                     </p>
                 </div>
 
-                <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 lg:grid-cols-4">
 
                     <BenefitCard
                         icon={<Zap />}
@@ -67,19 +67,19 @@ function BenefitCard({
     description: string;
 }) {
     return (
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 transition hover:-translate-y-1 hover:shadow-lg sm:rounded-3xl sm:p-6">
 
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <div className="h-5 w-5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 sm:h-11 sm:w-11">
+                <div className="h-4 w-4 sm:h-5 sm:w-5">
                     {icon}
                 </div>
             </div>
 
-            <h3 className="mt-5 font-bold text-slate-900">
+            <h3 className="mt-3 text-sm font-bold text-slate-900 sm:mt-5 sm:text-base">
                 {title}
             </h3>
 
-            <p className="mt-2 text-sm leading-6 text-slate-500">
+            <p className="mt-1.5 text-xs leading-5 text-slate-500 sm:mt-2 sm:text-sm sm:leading-6">
                 {description}
             </p>
 
