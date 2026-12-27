@@ -16,21 +16,22 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "ShopProfiles — Create Your Digital Shop Profile Online",
+    default: "Create Digital Shop Profile Online for Your Business | ShopProfiles",
     template: "%s | ShopProfiles",
   },
 
   description:
-    "Create your digital shop profile, showcase an online product catalogue, and share your business with customers using one simple link or QR code.",
+    "Create your free digital shop profile online. Showcase products, share your business catalogue, generate QR codes and connect with customers through WhatsApp.",
 
   keywords: [
-    "Digital Shop Profile",
     "Create Digital Shop Profile",
-    "Online Shop Profile",
+    "Digital Shop Profile",
+    "Online Product Catalogue for Small Business",
     "Digital Business Profile",
-    "Online Product Catalogue",
     "QR Code for Shop",
-    "Digital Visiting Card for Business",
+    "Online Shop Catalogue",
+    "Free Digital Business Card for Shop",
+    "WhatsApp Product Catalogue",
     "ShopProfiles",
   ],
 
@@ -59,9 +60,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "ShopProfiles — Create Your Digital Shop Profile Online",
+    title: "Create Digital Shop Profile Online for Your Business | ShopProfiles",
     description:
-      "Create your digital shop profile, showcase an online product catalogue, and share your business with customers using one simple link or QR code.",
+      "Create your free digital shop profile online. Showcase products, share your business catalogue, generate QR codes and connect with customers through WhatsApp.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -74,9 +75,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "ShopProfiles — Create Your Digital Shop Profile Online",
+    title: "Create Digital Shop Profile Online for Your Business | ShopProfiles",
     description:
-      "Create your digital shop profile, showcase an online product catalogue, and share your business with customers using one simple link or QR code.",
+      "Create your free digital shop profile online. Showcase products, share your business catalogue, generate QR codes and connect with customers through WhatsApp.",
     images: [DEFAULT_OG_IMAGE],
   },
 

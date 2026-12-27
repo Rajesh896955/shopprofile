@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
     Check,
     QrCode,
@@ -48,10 +49,13 @@ export default function QRSection() {
                             <div className="relative max-w-sm sm:max-w-md">
                                 <div className="absolute -inset-8 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
 
-                                <img
+                                <Image
                                     src="/images/image2.png"
-                                    alt="Scan to visit"
-                                    className="relative w-full rounded-2xl shadow-2xl object-contain"
+                                    alt="Scan QR code to visit digital shop profile"
+                                    width={448}
+                                    height={448}
+                                    sizes="(max-width: 640px) 100vw, 448px"
+                                    className="relative h-auto w-full rounded-2xl shadow-2xl object-contain"
                                 />
                             </div>
                         </div>

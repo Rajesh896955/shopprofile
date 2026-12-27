@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
     ArrowRight,
     Check,
@@ -10,7 +11,14 @@ export default function DigitalProfileSection() {
             <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-24">
 
                 <div>
-                    <img src="/images/image3.png" alt="" />
+                    <Image
+                        src="/images/image3.png"
+                        alt="Digital shop profile showcase on mobile"
+                        width={600}
+                        height={600}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="h-auto w-full rounded-2xl object-contain"
+                    />
                 </div>
 
                 {/* Content */}
