@@ -19,11 +19,11 @@ export default function Footer() {
     return (
         <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
             {/* Main Footer */}
-            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-                <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+            <div className="mx-auto max-w-7xl px-4 pt-4 pb-3 sm:px-6 sm:py-4 lg:px-8 lg:py-6">
+                <div className="grid grid-cols-3 gap-4 sm:gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
 
                     {/* Brand */}
-                    <div className="lg:col-span-4">
+                    <div className="col-span-3 md:col-span-2 lg:col-span-4">
                         <Link
                             href="/"
                             className="group inline-flex items-center gap-3"
@@ -152,6 +152,10 @@ export default function Footer() {
                             <FooterLink href="/return-refund-policy">
                                 Return & Refund Policy
                             </FooterLink>
+
+                            <FooterLink href="/contact">
+                                Support
+                            </FooterLink>
                         </ul>
 
                     </div>
@@ -160,42 +164,11 @@ export default function Footer() {
 
             {/* Bottom Footer */}
             <div className="border-t border-slate-800">
-                <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+                <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
 
                     <p className="text-xs text-slate-500">
                         © {year} ShopProfile. All rights reserved.
                     </p>
-
-                    <div className="flex flex-wrap items-center gap-5 text-xs text-slate-500">
-                        <Link
-                            href="/privacy-policy"
-                            className="transition hover:text-white"
-                        >
-                            Privacy
-                        </Link>
-
-                        <Link
-                            href="/terms-conditions"
-                            className="transition hover:text-white"
-                        >
-                            Terms
-                        </Link>
-
-                        <Link
-                            href="/return-refund-policy"
-                            className="transition hover:text-white"
-                        >
-                            Refunds
-                        </Link>
-
-                        <Link
-                            href="/contact"
-                            className="inline-flex items-center gap-1 transition hover:text-white"
-                        >
-                            Support
-                            <ArrowUpRight className="h-3 w-3" />
-                        </Link>
-                    </div>
                 </div>
             </div>
         </footer>
