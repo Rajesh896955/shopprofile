@@ -47,9 +47,8 @@ export default function Footer() {
                         </Link>
 
                         <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
-                            Create a professional digital shop profile, showcase your
-                            products, share your business and connect with customers through
-                            one simple link or QR code.
+                            Helping local shops and small businesses build a clean,
+                            mobile-friendly online presence in minutes.
                         </p>
 
                         {/* Email */}

@@ -20,10 +20,10 @@ const nextConfig: NextConfig = {
         has: [
           {
             type: "host",
-            value: "shopprofiles.in",
+            value: "www.shopprofiles.in",
           },
         ],
-        destination: "https://www.shopprofiles.in/:path*",
+        destination: "https://shopprofiles.in/:path*",
         permanent: true,
       },
     ];

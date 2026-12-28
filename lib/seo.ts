@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://www.shopprofiles.in";
+  "https://shopprofiles.in";
 
 export const SITE_NAME = "ShopProfiles";
 export const DEFAULT_OG_IMAGE = "/images/hero.png";
